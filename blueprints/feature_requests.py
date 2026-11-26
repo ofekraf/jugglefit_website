@@ -8,6 +8,10 @@ admin off, 404). Approved requests are listed publicly by category; feature
 and live-event ideas can be upvoted or disliked (one vote per browser,
 sorted by upvotes minus dislikes), bugs show only their status.
 
+The admin page also has a read-only "Trick feedback" tab
+(``/feature_requests/admin?view=tricks``) with the Dislike / Too hard /
+Too easy votes from generated routes.
+
 Private data - ``contact`` (email or phone), ``page`` and ``user_agent`` (bugs only) and
 ``submitter_id`` - is stored for the admin and never sent to the public
 page (``db_manager.get_public_feature_requests`` selects public columns only).
@@ -18,6 +22,7 @@ import os
 import re
 import secrets
 import time
+from datetime import datetime, timezone
 from urllib.parse import urlparse
 
 from flask import (
@@ -27,6 +32,7 @@ from flask import (
 
 from blueprints.trick_feedback import get_voter_id
 from database.db_manager import db_manager
+from pylib.classes.prop import Prop
 
 feature_requests_bp = Blueprint("feature_requests", __name__)
 
@@ -222,6 +228,9 @@ def admin():
     if not _is_admin():
         return render_template("feature_requests_admin.html", logged_in=False)
 
+    if request.args.get("view") == "tricks":
+        return _admin_trick_feedback()
+
     category = request.args.get("category") if request.args.get("category") in CATEGORIES else None
     status = request.args.get("status") if request.args.get("status") in ADMIN_STATUSES else None
     return render_template(
@@ -230,6 +239,26 @@ def admin():
         categories=CATEGORIES, statuses=ADMIN_STATUSES, status_label=status_label,
         filter_category=category, filter_status=status, is_safe_link=is_safe_link,
         is_email=lambda v: bool(_EMAIL_RE.match(v or "")),
+        view="requests",
+    )
+
+
+def _admin_trick_feedback():
+    """Read-only table of Dislike / Too hard / Too easy votes per trick
+    (same data as scripts/trick_feedback_report.py)."""
+    props = [p.value for p in Prop]
+    prop = request.args.get("prop") if request.args.get("prop") in props else None
+    try:
+        rows = db_manager.get_trick_feedback_summary(prop)
+    except Exception as e:  # never break the admin page on a DB problem
+        current_app.logger.warning("trick feedback lookup failed: %s", e)
+        rows = []
+    for r in rows:
+        r["last_vote"] = datetime.fromtimestamp(r["last_vote_at"] / 1000, timezone.utc).strftime("%Y-%m-%d")
+    return render_template(
+        "feature_requests_admin.html", logged_in=True, view="tricks",
+        tricks=rows, props=props, filter_prop=prop,
+        total_votes=sum(r["total"] for r in rows),
     )
 
 

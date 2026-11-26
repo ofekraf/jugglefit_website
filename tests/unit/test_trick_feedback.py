@@ -96,6 +96,43 @@ def test_feedback_key_ignores_tag_order():
     assert feedback_route_key(Route.from_dict(data)) == feedback_route_key(route)
 
 
+def _admin_login(client, password):
+    client.post("/feature_requests/admin", data={"password": password, "_csrf_token": get_csrf(client)})
+
+
+def test_admin_trick_feedback_tab(client, admin_password):
+    import app as appmod
+    route = _route_param(_generate(client))
+    _vote(client, route, 0, "dislike")
+    _vote(client, route, 1, "too_hard")
+
+    # Not logged in: login form only, no votes.
+    html = client.get("/feature_requests/admin?view=tricks").get_data(as_text=True)
+    assert 'name="password"' in html and "Too hard" not in html
+
+    admin = appmod.app.test_client()
+    _admin_login(admin, admin_password)
+    assert 'href="/feature_requests/admin?view=tricks"' in admin.get("/feature_requests/admin").get_data(as_text=True)
+
+    html = admin.get("/feature_requests/admin?view=tricks").get_data(as_text=True)
+    summary = db_manager.get_trick_feedback_summary()
+    from markupsafe import escape
+    for r in summary:
+        assert str(escape(r["trick_name"] or r["siteswap_x"])) in html
+    assert "Dislike" in html and "Too hard" in html and "Too easy" in html
+    assert "2 votes" in html
+
+    assert "No trick feedback yet." in admin.get("/feature_requests/admin?view=tricks&prop=clubs").get_data(as_text=True)
+    assert "2 votes" in admin.get("/feature_requests/admin?view=tricks&prop=balls").get_data(as_text=True)
+
+
+def test_admin_trick_feedback_empty(admin_password):
+    import app as appmod
+    admin = appmod.app.test_client()
+    _admin_login(admin, admin_password)
+    assert "No trick feedback yet." in admin.get("/feature_requests/admin?view=tricks").get_data(as_text=True)
+
+
 def test_feedback_does_not_change_tricks(client):
     from hardcoded_database.tricks import ALL_PROPS_TRICKS
     before = [(t.name, t.difficulty) for t in ALL_PROPS_TRICKS[Prop.Balls]]

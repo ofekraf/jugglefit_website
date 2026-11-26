@@ -16,6 +16,64 @@
         <button type="submit" class="primary-button mt-1">Log in</button>
     </form>
     {% else %}
+    <nav class="fr-tabs" aria-label="Admin sections">
+        <a class="fr-tab {% if view != 'tricks' %}active{% endif %}" href="{{ url_for('feature_requests.admin') }}">Requests</a>
+        <a class="fr-tab {% if view == 'tricks' %}active{% endif %}" href="{{ url_for('feature_requests.admin', view='tricks') }}">Trick feedback</a>
+    </nav>
+
+    {% if view == 'tricks' %}
+    <form method="get" class="fr-filters">
+        <input type="hidden" name="view" value="tricks">
+        <select name="prop" class="form-input" aria-label="Prop">
+            <option value="">All props</option>
+            {% for p in props %}
+            <option value="{{ p }}" {% if filter_prop == p %}selected{% endif %}>{{ p | capitalize }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="primary-button">Filter</button>
+    </form>
+
+    <p class="fr-hint">Votes from the Dislike / Too hard / Too easy buttons on generated routes, most-voted first. Read only: change difficulties by hand in hardcoded_database/tricks/&lt;prop&gt;.csv.</p>
+
+    {% if tricks %}
+    <div class="fr-card fr-tricks-wrap">
+        <table class="fr-tricks">
+            <thead>
+                <tr>
+                    <th>Trick</th>
+                    <th>Prop</th>
+                    <th class="num">Props</th>
+                    <th class="num">Diff.</th>
+                    <th class="num">Dislike</th>
+                    <th class="num">Too hard</th>
+                    <th class="num">Too easy</th>
+                    <th class="num">Total</th>
+                    <th>Last vote</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in tricks %}
+                <tr>
+                    <td>{{ t.trick_name or t.siteswap_x or '?' }}{% if t.trick_name and t.siteswap_x %} <span class="fr-optional">({{ t.siteswap_x }})</span>{% endif %}</td>
+                    <td>{{ t.prop }}</td>
+                    <td class="num">{{ t.props_count }}</td>
+                    <td class="num">{{ t.difficulty if t.difficulty is not none else '' }}</td>
+                    <td class="num">{{ t.dislike }}</td>
+                    <td class="num">{{ t.too_hard }}</td>
+                    <td class="num">{{ t.too_easy }}</td>
+                    <td class="num"><strong>{{ t.total }}</strong></td>
+                    <td>{{ t.last_vote }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="fr-hint">{{ tricks | length }} trick{{ '' if tricks | length == 1 else 's' }}, {{ total_votes }} vote{{ '' if total_votes == 1 else 's' }}</p>
+    {% else %}
+    <p class="fr-empty">No trick feedback yet.</p>
+    {% endif %}
+
+    {% else %}
     <form method="get" class="fr-filters">
         <select name="category" class="form-input" aria-label="Category">
             <option value="">All categories</option>
@@ -65,6 +123,7 @@
     {% else %}
     <p class="fr-empty">No requests.</p>
     {% endfor %}
+    {% endif %}
 
     <form method="post" action="{{ url_for('feature_requests.admin_logout') }}" class="mt-2">
         <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">

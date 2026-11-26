@@ -7,7 +7,8 @@ session, so the URL (shared links, printed QR codes) stays unchanged and
 routes opened from a link never show the buttons.
 
 Votes are stored raw in the ``trick_feedback`` table for later **manual**
-review (``python scripts/trick_feedback_report.py``). Nothing reads them
+review (admin page "Trick feedback" tab, ``/feature_requests/admin?view=tricks``,
+or ``python scripts/trick_feedback_report.py``). Nothing reads them
 automatically: trick difficulties live in hardcoded_database/tricks/*.csv
 and are only changed by hand.
 """

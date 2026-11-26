@@ -340,6 +340,45 @@
     width: auto;
 }
 
+/* Admin: trick feedback table */
+a.fr-tab {
+    text-decoration: none;
+}
+
+.fr-tricks-wrap {
+    padding: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 0.5rem;
+}
+
+.fr-tricks {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.fr-tricks th,
+.fr-tricks td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.fr-tricks th {
+    background: var(--section-bg);
+    font-weight: 600;
+}
+
+.fr-tricks tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.fr-tricks .num {
+    text-align: right;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 600px) {
     .fr-page {
