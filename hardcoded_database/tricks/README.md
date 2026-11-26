@@ -47,7 +47,10 @@ still use `20c cascade`, which means the same thing).
 Base pattern words: `cascade` (odd), `async fountain` / `sync fountain`
 (even), `ANY` (any base pattern, sync or async, the juggler's choice),
 `half shower`, `shower`. A bare `cascade` / `fountain` with no count
-means "qualify": at least 2 x props catches.
+means "qualify": at least 2 x props catches. The same goes for a bare
+siteswap segment: `756 -> 2 rounds 75{B}6 -> 756` (6 balls) means 12
+catches = 4 rounds of `756` before and after, so leaving the count out
+is fine.
 
 **Catches vs rounds.** Use `N catches` for base patterns and body-throw /
 spin-control runs (`20 catches cascade`, `6 catches backcrosses`,
@@ -162,6 +165,9 @@ catch counts raise difficulty, but less than adding a prop.
   only on a non-crossing throw: even async values, or sync values without
   `x`. So `4 rounds 441, backcross 1` and `8 rounds 423, shoulder 4` are
   fine; `backcross 4` or `3 catches shoulder throws` are not.
+- **Overhead and shoulder don't combine:** a shoulder throw is never also
+  an overhead (no "overhead shoulders"). An overhead caught as a reverse
+  shoulder (`{Oh/Rs}`) is fine.
 - **Prop-specific catches:** balls are caught as **penguins**, clubs as
   **lazies**. Don't add "lazy" ball tricks or "penguin" club tricks.
 - **1-2 props:** `in a run` (a continuous pattern) is only defined for 3+

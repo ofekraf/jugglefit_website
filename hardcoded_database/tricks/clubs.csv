@@ -8,16 +8,16 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "6 catches 1 club triples",1,8,"spin control",,3,
 "10 catches 2 club exchange doubles",2,8,"spin control",,3,
 "6 catches cascade",3,8,"async base pattern",,3,
-"1 catch behind the back",1,10,"backcrosses",,3,
+"1 catch behind the back",1,10,"backcrosses",,3,"1 catch 1{B}"
 "1 catch over the shoulder",1,10,"shoulders",,3,
-"1 catch under the leg",1,10,"under legs",,1,
+"1 catch under the leg",1,10,"under legs",,1,"1 catch 1{Ul}"
 "10 catches cascade",3,10,"async base pattern",,3,
-"1 catch reverse spin single",1,11,"spin control",,3,
-"1 throw caught as lazy",1,11,"lazies",,3,
+"1 catch reverse spin single",1,11,"spin control",,3,"1 catch 1{-1}"
+"1 throw caught as lazy",1,11,"lazies",,3,"1 catch 1{/L}"
 "10 catches 2 clubs in one hand (left)",2,11,"async base pattern",,4,
 "10 catches 2 clubs in one hand (right)",2,11,"async base pattern",,4,
 "cascade -> 1 catch double -> cascade",3,11,"spin control",,3,"3 -> 1 catch 3{2} -> 3"
-"1 catch flatfront",1,12,"flat front",,3,
+"1 catch flatfront",1,12,"flat front",,3,"1 catch 1{F}"
 "10 catches 2 clubs sync doubles",2,12,"sync base pattern|spin control",,4,
 "20 catches cascade",3,12,"async base pattern",,3,
 "1 catch helicopter",1,13,"spin control",,3,
@@ -34,13 +34,13 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "20 catches singles -> 20 catches doubles",3,16,"spin control",,3,"20 catches 3{1} -> 20 catches 3{2}"
 "6 rounds 42",3,16,"async siteswap",,4,
 "cascade -> 3 catches doubles -> cascade",3,16,"spin control",,3,"3 -> 3 catches 3{2} -> 3"
-"1 catch pancake",1,17,"pancakes",,3,
+"1 catch pancake",1,17,"pancakes",,3,"1 catch 1{Pc}"
 "20 catches cascade sitting",3,17,"async base pattern|sitting",,3,
 "50 catches cascade",3,17,"async base pattern",,3,
 "6 rounds 441",3,17,"async siteswap",,4,
 "cascade -> 1 catch backcross -> cascade",3,17,"backcrosses",,3,"3 -> 1 catch 3{B} -> 3"
 "cascade -> 3 catches triples -> cascade",3,17,"spin control",,3,"3 -> 3 catches 3{3} -> 3"
-"1 catch behind the neck",1,18,"necks",,3,
+"1 catch behind the neck",1,18,"necks",,3,"1 catch 1{N}"
 "1 catch knob balance on the hand for 3 seconds",1,18,"special body throws",,1,
 "20 catches 2 clubs in one hand columns",2,18,"async base pattern",,4,
 "20 catches reverse cascade",3,18,"async base pattern",,3,
@@ -171,8 +171,8 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "sync fountain -> async fountain",4,35,"sync base pattern|async base pattern","transition: (5x,4)",5,
 "5 catches cascade",5,35,"async base pattern",,5,
 "3 catches backcrosses singles -> flatfronts flats",3,36,"backcrosses|spin control|flats",,3,"3 catches 3{B1} -> 3{F0}"
-"4 catches backcrosses singles -> 4 catches backcrosses doubles -> 4 catches backcrosses triples",3,36,"backcrosses|spin control",,4,"4 catches 3{B1} -> 4 catches 3{B2} -> 4 catches 3{B3}"
-"cascade -> 2 rounds 55113, second 1 behind the back",3,36,"backcrosses|async siteswap",,5,"2 rounds 5511{B}3"
+"4 catches backcrosses singles -> 4 catches backcrosses doubles -> 4 catches backcrosses triples",3,36,"backcrosses|spin control",,3,"4 catches 3{B1} -> 4 catches 3{B2} -> 4 catches 3{B3}"
+"cascade -> 2 rounds 55113, second 1 behind the back",3,36,"backcrosses|async siteswap",,5,"3 -> 2 rounds 5511{B}3"
 "cascade -> 3up 360 -> backcrosses",3,36,"360 spin|backcrosses",,5,
 "overhead doubles",3,36,"overheads|spin control",,3,"3{Oh2}"
 "20 catches half shower",4,36,"async base pattern",,5,
@@ -188,7 +188,7 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "1 round 7333 -> 53",4,38,"async siteswap",,7,
 "async fountain -> 1 catch under the leg -> async fountain",4,38,"under legs",,4,"4 -> 1 catch 4{Ul} -> 4"
 "4 rounds 423, shoulder throw lazy 4",3,39,"shoulders|lazies|async siteswap",,4,"4 rounds 4{S/L}23"
-"flat flatfronts -> 1 rounds 441 double flatfronts 4's -> single flatfronts",3,39,"spin control|async siteswap",,4,"3{F0} -> 1 rounds 4{F2}4{F2}1 -> 3{F1}"
+"flat flatfronts -> 1 round 441 double flatfronts 4's -> single flatfronts",3,39,"spin control|async siteswap",,4,"3{F0} -> 1 round 4{F2}4{F2}1 -> 3{F1}"
 "4 rounds 55550",4,39,"async siteswap",,5,
 "10 backcrosses in a run",3,40,"backcrosses",,3,
 "2 rounds 531 -> 75300 3up 360 -> cascade",3,40,"360 spin|async siteswap",,7,
@@ -197,7 +197,7 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "4 catches flats -> fountain",4,40,"flats",,4,"4 catches 4{0} -> 4"
 "4 catches singles -> 4 catches doubles -> 4 catches triples -> 4 catches singles",4,40,"spin control",,4,"4 catches 4{1} -> 4 catches 4{2} -> 4 catches 4{3} -> 4 catches 4{1}"
 "6 rounds 534 singles",4,40,"spin control|async siteswap",,5,"6 rounds 5{1}3{1}4{1}"
-"sync fountain -> 1 catch overhead -> sync fountain",4,40,"overheads",,4,
+"sync fountain -> 1 catch overhead -> sync fountain",4,40,"overheads",,4,"sync fountain -> 1 round (4{Oh},4) -> sync fountain"
 "6 rounds 534, flat 4",4,40,"spin control|async siteswap|flats",,5,"6 rounds 534{0}"
 "6 rounds 633",4,40,"async siteswap",,6,
 "10 catches cascade",5,40,"async base pattern",,5,
@@ -234,7 +234,7 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "30 catches cascade",5,46,"async base pattern",,5,
 "10 sides box flats",3,47,"flats|sync siteswap","siteswap: (2x,4)*",4,
 "12 catches flat-single-double mills mess",3,47,"spin control|special body throws",,3,
-"10 rounds (4,4) double and flat, alternating",4,47,"spin control|flats|sync base pattern",,4,"20 catches (4{2},4{0})*"
+"10 rounds (4,4) double and flat, alternating",4,47,"spin control|flats|sync base pattern",,4,"10 rounds (4{2},4{0})*"
 "2 rounds 633 -> 2 rounds 633, flat 3's",4,47,"flats|async siteswap",,6,"2 rounds 633 -> 2 rounds 63{0}3{0}"
 "4 catches ANY -> 2 rounds 73451 -> async fountain",4,47,"async siteswap",,7,
 "6 rounds 741, single 7",4,47,"spin control|async siteswap","entrance: 5",7,"6 rounds 7{1}41"
@@ -295,7 +295,7 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "cascade -> b66227722 3up 2-stage -> cascade",5,62,"multi stage|async siteswap",,11,
 "sync fountain",6,64,"sync base pattern",,6,
 "10 catches cascade",7,64,"async base pattern",,7,
-"5 catches cascade -> 1 round 7733, backcrosses 3's -> cascade",5,65,"backcrosses|async siteswap",,7,"cascade -> 1 round 773{B}3{B} -> cascade"
+"5 catches cascade -> 1 round 7733, backcrosses 3's -> cascade",5,65,"backcrosses|async siteswap",,7,"5 catches 5 -> 1 round 773{B}3{B} -> 5"
 "5 catches cascade -> 2 connected 3up 360 -> cascade",5,66,"360 spin",,7,
 "cascade -> 1 round 88441, under the leg 1 -> cascade",5,66,"under legs|async siteswap",,8,"cascade -> 1 round 88441{Ul} -> cascade"
 "3 rounds 75 -> 2 rounds 774",6,66,"async siteswap",,7,
@@ -316,8 +316,7 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "75 -> 1 round b55555 -> ANY",6,76,"async siteswap",,11,
 "cascade -> 1 rounds 966",7,78,"async siteswap",,9,
 "2 rounds 77781",6,81,"async siteswap","entrance: 7",7,
-"6 catches fountain -> 6 catches fountain flats",6,82,"spin control|flats",,6,"6 catches 6 -> 6 catches 6{0}"
-"6 catches ANY -> 1 round 9555, backcrosses 5's -> 6 catches ANY",6,83,"backcrosses|async siteswap",,9,"6 catches ANY -> 1 rounds 95{B}5{B}5{B} -> 6 catches ANY"
+"6 catches ANY -> 1 round 9555, backcrosses 5's -> 6 catches ANY",6,83,"backcrosses|async siteswap",,9,"6 catches ANY -> 1 round 95{B}5{B}5{B} -> 6 catches ANY"
 "6 catches fountain -> 6 catches flats",6,84,"flats|spin control",,6,"6 catches 6 -> 6 catches 6{0}"
 "7 catches quads",7,88,"spin control",,7,"7 catches 7{4}"
 "7 catches triples -> 7 catches quads",7,90,"spin control",,7,"7 catches 7{3} -> 7 catches 7{4}"

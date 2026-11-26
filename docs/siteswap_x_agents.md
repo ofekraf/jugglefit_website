@@ -155,18 +155,26 @@ whole trick. `n` = `props_count`.
 | `SSS, <spin> D`                                | attach `{spin}` to every `D` in `SSS`       | EJC2025.py:44 |
 | `SSS, <mod> D, <mod2> E`                       | attach both                                 | balls.csv:166, clubs.csv:55 |
 | `SSS <mod-plural>` (e.g. `531 overheads`)      | attach `{Mod}` to **every** digit           | balls.csv:168 |
-| `behind the back D` / `around the body D's`    | `{B}` on the `D`s (both map to backcross)   | balls.csv:156, NJF2026.py:44 |
+| `behind the back D`                            | `{B}` on the `D`s                           | balls.csv:156 |
+| `around the body 1's`                          | `{B}` only on the last 1 of each `11` pair (one pass in front, one behind): `5511{B}`, `cc11{B}11{B}…` | NJF2026.py:44 |
 
 Typo tolerance: `backross(es)` = `backcross(es)`.
 
 **Parity rule:** `{B…}` only on crossing throws (odd async digit, or sync
 digit with `x`); `{S…}` only on non-crossing throws (even async digit, or
 sync digit without `x`). Catch modifiers (`/Rs`, `/Rb`) are not restricted.
+`{Oh}` and `{S}` never combine (a shoulder throw is not an overhead);
+`{Oh/Rs}` is fine.
+
+**Missing counts are fine:** a bare base pattern or siteswap segment
+(`cascade`, `756`) means "qualify" = 2 x props catches. Don't add a
+count that isn't in the name: `756 -> 2 rounds 75{B}6 -> 756`, not
+`4 rounds 756 -> ...`.
 
 ### Sync + modifier
 
-Modifier attaches to the digit, `x` stays adjacent. Corpus is inconsistent
-(`4{B}x` vs `4x{B}`); prefer **modifier before `x`**: `(4{B}x,4x)*`.
+Both `4x{B}` and `4{B}x` are accepted (e.g. `(4x,4x{B})*`). Don't
+rewrite one form into the other.
 
 ---
 
@@ -211,7 +219,6 @@ expressible — but when unsure, bail out entirely):
 ## 7. Known data-quality issues (do NOT replicate)
 
 - `EJC2025.py:97` uses `{/RB}`; correct code is `{/Rb}`.
-- `4{B}x` vs `4x{B}` both appear; standardise on `4{B}x`.
 - `1 rounds` (e.g. clubs `cascade -> 1 rounds 966`) — accepted but prefer `1 round`.
 
 CSV line numbers cited in §4 are historical: the trick CSVs are now sorted
@@ -228,7 +235,8 @@ are in `hardcoded_database/tricks/README.md`.
 | 3 | `2 rounds 44133, backcrosses 3's`                     | `2 rounds 4413{B}3{B}`                      |
 | 3 | `overheads -> 3 rounds 531 overheads`                 | `3{Oh} -> 3 rounds 5{Oh}3{Oh}1{Oh}`         |
 | 3 | `3 catches reverse shoulders -> backcrosses`          | `3 catches 3{/Rs} -> 3{B}`                  |
-| 4 | `2 rounds 7531, under the leg 1's`                    | `2 rounds 7531{Ul}`                         |
+| 4 | `2 rounds 7531, under the leg 1`                      | `2 rounds 7531{Ul}`                         |
+| 3 | `2 rounds 5511, around the body 1's`                  | `2 rounds 5511{B}` (behind on the last 1 only) |
 | 5 | `cascade -> 2 rounds 97531, behind the back 1 -> cascade` | `cascade -> 2 rounds 97531{B} -> cascade` |
 | 5 | `singles -> triples -> singles`                       | `5{1} -> 5{3} -> 5{1}`                      |
 | 5 | `5 catches cascade -> 5 catches reverse spin doubles -> 5 catches cascade` | `5 catches 5 -> 5 catches 5{-2} -> 5 catches 5` |

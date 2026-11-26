@@ -4,14 +4,14 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "10 catches 2 ball exchange",2,4,"async base pattern",,3,
 "10 catches cascade",3,4,"async base pattern",,3,
 "20 catches cascade",3,6,"async base pattern",,3,
-"1 catch behind the back",1,8,"backcrosses",,3,
+"1 catch behind the back",1,8,"backcrosses",,3,"1 catch 1{B}"
 "1 catch over the shoulder",1,8,"shoulders",,3,
 "10 catches 2 in one hand (left)",2,8,"async base pattern",,4,
 "10 catches 2 in one hand (right)",2,8,"async base pattern",,4,
 "10 rounds 42",3,8,"async siteswap",,4,
 "20 catches high cascade",3,8,"async base pattern",,3,
 "30 catches cascade",3,8,"async base pattern",,3,
-"1 throw caught as penguin",1,10,"special body throws",,3,
+"1 throw caught as penguin",1,10,"special body throws",,3,"1 catch 1{/Pe}"
 "10 catches overheads",3,10,"overheads",,3,"10 catches 3{Oh}"
 "10 rounds 51",3,10,"async siteswap",,5,
 "20 catches half shower",3,10,"async base pattern",,4,
@@ -19,7 +19,7 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "50 catches cascade",3,10,"async base pattern",,3,
 "6 rounds 441",3,10,"async siteswap",,4,
 "10 catches async fountain",4,10,"async base pattern",,4,
-"1 catch behind the neck",1,12,"necks",,3,
+"1 catch behind the neck",1,12,"necks",,3,"1 catch 1{N}"
 "1 catch under the leg",1,12,"under legs",,1,"1 catch 1{Ul}"
 "20 catches 2 in one hand columns",2,12,"async base pattern",,4,
 "100 catches cascade",3,12,"async base pattern",,3,
@@ -44,7 +44,7 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "cascade -> 1up 360 -> cascade",3,13,"360 spin",,5,
 "cascade -> high cascade -> low cascade -> cascade",3,13,"async base pattern",,3,
 "cascade -> reverse cascade -> cascade",3,13,"async base pattern",,3,
-"1 throw caught as reverse shoulder",1,15,"reverse shoulders",,3,
+"1 throw caught as reverse shoulder",1,15,"reverse shoulders",,3,"1 catch 1{/Rs}"
 "20 catches 2 in one hand inside circles",2,15,"async base pattern",,4,
 "20 catches cascade sitting",3,15,"async base pattern|sitting",,3,
 "20 catches one-up two-up",3,15,"sync siteswap",,4,
@@ -132,7 +132,7 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "6 rounds 642",4,22,"async siteswap",,6,
 "async fountain -> 1 round 552 -> async fountain",4,22,"async siteswap",,5,
 "10 catches cascade",5,22,"async base pattern",,5,
-"10 catches one sided backcrosses",3,23,"backcrosses",,3,
+"10 catches one sided backcrosses",3,23,"backcrosses",,3,"10 catches 3{B}3"
 "20 catches 3 balls 1-up-2-up with crossed arms",3,23,"special body throws",,4,
 "20 catches penguin shower",3,23,"special body throws|async siteswap",,5,
 "20 catches sync shower (4x,2x)",3,23,"sync siteswap",,4,
@@ -165,7 +165,7 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "15 catches cascade",5,24,"async base pattern",,5,
 "20 catches rubenstein's revenge",3,26,"special body throws",,4,
 "4 rounds 6316131",3,26,"async siteswap",,6,
-"backcrosses",3,26,"backcrosses",,3,
+"backcrosses",3,26,"backcrosses",,3,"3{B}"
 "cascade -> 1 ball caught on the neck -> cascade",3,26,"special body throws",,3,
 "reverse cascade -> 3up 360 -> reverse cascade",3,26,"360 spin",,5,
 "20 catches isolated async fountain",4,26,"async base pattern|isolated",,4,
@@ -218,7 +218,7 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "cascade -> 1 round 744 -> cascade",5,29,"async siteswap",,7,
 "6 catches async fountain",6,29,"async base pattern",,6,
 "20 catches 3 in one hand columns",3,30,"async base pattern",,6,
-"6 catches under the leg throws",3,30,"under legs",,6,"6 catches 3{Ul}"
+"6 catches under the leg throws",3,30,"under legs",,3,"6 catches 3{Ul}"
 "8 rounds 423, backcross 3",3,30,"backcrosses|async siteswap",,4,"8 rounds 423{B}"
 "8 rounds 423, shoulder 4",3,30,"shoulders|async siteswap",,4,"8 rounds 4{S}23"
 "box -> 3up 360 -> box",3,30,"360 spin|sync siteswap",,5,
@@ -256,7 +256,7 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "6 rounds 534 -> 4 rounds 53444",4,34,"async siteswap",,5,
 "6 rounds 53534",4,34,"async siteswap",,5,
 "6 rounds 66161",4,34,"async siteswap","entrance: 5",6,
-"async overheads -> sync overheads",4,34,"overheads|async base pattern|sync base pattern",,4,
+"async overheads -> sync overheads",4,34,"overheads|async base pattern|sync base pattern",,4,"4{Oh} -> (4{Oh},4{Oh})"
 "20 catches isolated cascade",5,34,"async base pattern|isolated",,5,
 "box -> 1up 360 in box -> box",3,35,"360 spin",,4,
 "10 catches under the leg throws",3,36,"under legs",,3,"10 catches 3{Ul}"
@@ -281,7 +281,7 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "4 rounds 53 -> exactly 1 round 633 -> other sided 53",4,38,"async siteswap",,6,
 "4 rounds 534, backcross 3",4,38,"backcrosses|async siteswap",,5,"4 rounds 53{B}4"
 "6 rounds 63641",4,38,"async siteswap",,6,
-"8 catches penguins",4,38,"special body throws",,8,"8 catches 4{/Pe}"
+"8 catches penguins",4,38,"special body throws",,4,"8 catches 4{/Pe}"
 "10 catches half shower",5,38,"async base pattern",,6,
 "5 rounds (6x,4)*",5,38,"sync siteswap",,6,
 "cascade -> 2 rounds 663 -> cascade",5,38,"async siteswap",,6,
@@ -303,13 +303,12 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "2 rounds 7531, under the leg 1",4,41,"async siteswap|under legs",,7,"2 rounds 7531{Ul}"
 "4 rounds 55613",4,41,"async siteswap",,6,
 "8 rounds (6x,4x)(6,4x)*",5,41,"sync siteswap",,6,
-"2 rounds 5511, around the body 1's",3,42,"special body throws|async siteswap",,5,"2 rounds 551{B}1{B}"
-"2 rounds 7531, under the leg 1's",4,42,"under legs|async siteswap",,7,"2 rounds 7531{Ul}"
+"2 rounds 5511, around the body 1's",3,42,"special body throws|async siteswap",,5,"2 rounds 5511{B}"
 "2 rounds 53 backcrosses",4,42,"backcrosses|async siteswap",,5,"2 rounds 5{B}3{B}"
 "4 rounds (4x,4x) alternating backcross",4,42,"backcrosses|sync siteswap","scissors",4,"4 rounds (4{B}x,4x)*"
 "4 rounds 561 -> 4 rounds 741",4,42,"async siteswap","entrance: 5",7,
 "8 catches box (8,2x)(4,2x)*",4,42,"sync siteswap","4 ball box",8,
-"8 rounds (4,4) one sided overheads",4,42,"overheads|sync base pattern",,4,
+"8 rounds (4,4) one sided overheads",4,42,"overheads|sync base pattern",,4,"8 rounds (4{Oh},4)"
 "seated async overheads -> seated sync overheads",4,42,"overheads|sitting",,4,
 "(6x,4)* -> (4x,6)*",5,42,"sync siteswap",,6,
 "3up 360 -> cascade",5,42,"360 spin",,7,
@@ -408,8 +407,8 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "4 rounds 95556",6,58,"async siteswap",,9,
 "backcrosses -> 3up 360 in backcrosses -> backcrosses",3,59,"360 spin|backcrosses",,5,
 "5 catches cascade -> 1 round b444444 -> backcrosses",5,59,"async siteswap|backcrosses",,11,"5 catches 5 -> 1 round b444444 -> 5{B}"
-"8 catches async fountain",8,59,"async base pattern",,8,"async fountain"
-"overheads -> 4 catches overhead reverse shoulders -> 4 catches overhead shoulders -> overheads",4,60,"overheads|reverse shoulders|shoulders","The impossible trick",4,"4{Oh} -> 4 catches 4{Oh/Rs} -> 4 catches 4{S} -> 4{Oh}"
+"8 catches async fountain",8,59,"async base pattern",,8,
+"overheads -> 4 catches overhead reverse shoulders -> 4 catches shoulders -> overheads",4,60,"overheads|reverse shoulders|shoulders","The impossible trick",4,"4{Oh} -> 4 catches 4{Oh/Rs} -> 4 catches 4{S} -> 4{Oh}"
 "cascade -> 5up 360 -> 3up 360 -> 744",5,61,"360 spin",,7,
 "full slow spin to the other direction while half shower to the other side",5,61,"360 spin",,6,
 "mills mess -> crossed arms reverse cascade",5,61,"special body throws",,5,
@@ -426,7 +425,7 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "6 catches sync fountain -> 1 round (8,8)(4,4) -> 6 catches sync fountain",6,63,"sync siteswap",,8,
 "7 catches half shower",7,63,"async base pattern",,8,
 "7 catches cascade -> 1 round aa555 -> 7 catches cascade",7,63,"async siteswap",,10,
-"8 catches sync fountain",8,63,"sync base pattern",,8,"sync fountain"
+"8 catches sync fountain",8,63,"sync base pattern",,8,
 "5 catches cascade -> 1 round 66661, behind the back 1 -> 5 catches overheads",5,64,"backcrosses|overheads|async siteswap",,6,"5 catches 5 -> 1 round 66661{B} -> 5 catches 5{Oh}"
 "6 rounds 88446",6,64,"async siteswap",,8,
 "3 consecutive (7c cascade -> collect)",7,64,"async base pattern",,7,
@@ -465,7 +464,7 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "4 rounds 756 -> 2 rounds 756, backcross 5 -> 4 rounds 756",6,74,"backcrosses|async siteswap",,7,"756 -> 2 rounds 75{B}6 -> 756"
 "6 catches ANY -> 1 round b97531 -> half shower",6,74,"async siteswap",,11,
 "6 catches sync fountain -> 1 round (c,c)(4,4)(4,4)(4,4) -> sync fountain",6,74,"sync siteswap",,12,
-"sync fountain -> 1 round (a,a)(6,6)(2,2) penguin 2's -> sync fountain",6,74,"special body throws|sync siteswap",,10,
+"sync fountain -> 1 round (a,a)(6,6)(2,2) penguin 2's -> sync fountain",6,74,"special body throws|sync siteswap",,10,"sync fountain -> 1 round (a,a)(6,6)(2{/Pe},2{/Pe}) -> sync fountain"
 "7 catches cascade -> 1 round ANY with 1, 1 under the leg -> cascade",7,74,"under legs|async siteswap",,9,
 "70 catches isolated cascade",7,74,"async base pattern|isolated",,7,
 "10 rounds 891",6,75,"async siteswap","entrance: 778",9,
@@ -490,7 +489,7 @@ name,props_count,difficulty,tags,comment,max_throw,siteswap_x
 "6 catches async fountain -> 999522 4up 360 -> 756",6,87,"360 spin|async siteswap",,9,
 "ANY -> 1 round b97531, 1 up the back -> ANY",6,87,"special body throws|async siteswap",,11,
 "8 rounds 996",8,88,"async siteswap",,9,
-"1 round cc111111111, around the body 1's -> cascade",3,91,"special body throws","9 1's",12,"cc11{B}11{B}11{B}11{B}1 -> cascade"
+"1 round cc111111111, around the body 1's -> cascade",3,91,"special body throws","9 1's",12,"1 round cc11{B}11{B}11{B}11{B}1 -> cascade"
 "cascade",9,91,"async base pattern",,9,
 "744 -> d66880022 5up 2-stage -> cascade",5,92,"multi stage|async siteswap",,13,
 "cascade -> aaaa522 5up 360 -> cascade",7,92,"360 spin|async siteswap",,10,
