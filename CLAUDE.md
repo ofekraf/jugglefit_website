@@ -172,7 +172,7 @@ Server-side progress of a final, shown on the existing `/live_event` page.
   switches from the local in-memory tracker to the live grid
   (`static/js/live_final.js`, `static/css/pages/live-final.css`).
   `?final=<id>` shows a specific final, also after it ended.
-- Organizers use the "Organizer: Run this live event" button (on
+- Organizers use the "Organizer: Live event" button (on
   `/created_route`, and on `/live_event` when no final is live; shared
   dialog `templates/macros/organizer_dialog.html` +
   `static/js/organizer_dialog.js`). The password (`ADMIN_PASSWORD`, env,

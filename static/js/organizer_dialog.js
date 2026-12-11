@@ -1,4 +1,4 @@
-// "Organizer: Run this live event" dialog (templates/macros/organizer_dialog.html).
+// "Organizer: Live event" dialog (templates/macros/organizer_dialog.html).
 // The password creates a live final for this route, or resumes the one that
 // is already live, then opens its admin view.
 (function () {

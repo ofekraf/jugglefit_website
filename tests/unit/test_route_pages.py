@@ -49,7 +49,7 @@ def test_live_event_without_final_keeps_local_tracker(client, route_payload):
 
 def test_created_route_has_organizer_dialog(client, route_payload):
     html = client.get("/created_route", query_string={"route": route_payload}).get_data(as_text=True)
-    assert "Organizer: Run this live event" in html
+    assert "Organizer: Live event" in html
     assert 'id="organizer-dialog"' in html
     # No final yet: the dialog asks for the competitors too.
     assert 'id="organizer-count"' in html

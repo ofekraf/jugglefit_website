@@ -6,7 +6,7 @@ so QR codes printed before the final still lead to it: ``/created_route``
 shows a banner while a final is active for that route.
 
 Auth: ``ADMIN_PASSWORD`` (env). Entering it on a route (the "Organizer:
-Run this live event" dialog) creates a final, or resumes the one already
+Live event" dialog) creates a final, or resumes the one already
 live for that route, and marks the browser session as admin for it.
 Creating also returns a secret admin link for that final only (used by
 scripts/simulate_final.py). Everyone else gets read-only state.
