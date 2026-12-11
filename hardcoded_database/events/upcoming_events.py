@@ -4,6 +4,17 @@ from datetime import date
 # Keep ordered by date
 UPCOMING_EVENTS = [
     UpcomingEvent(
+        name="WJF 23",
+        date=date(2026, 12, 16),
+        location="Seattle, USA",
+        url="https://www.thewjf.com/wjf-23-schedule/",
+        routes=[
+            "Balls Open",
+            "Clubs Open",
+            "Rings Open",
+        ]
+    ),
+    UpcomingEvent(
         name="IJC 2027",
         date=date(2027, 4, 23),
         location="Israel",
