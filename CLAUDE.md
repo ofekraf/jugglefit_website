@@ -313,6 +313,8 @@ do not - never back into one giant file.
 - `pages/live-final.css` → live_event; `components/live-final-banner.css`
   → created_route (only while a final is live)
 - `components/organizer-dialog.css` → created_route, live_event
+- `components/print-dialog.css` → created_route (Print dialog: Route + QR /
+  Route only / QR only, and the full-page short-link QR print layout)
 - `components/trick-feedback.css` → created_route (only for generated routes)
 - `pages/feature-requests.css` → feature_requests, feature_requests_admin
 - `pages/donate.css`, `pages/past-events.css`, `pages/live-event.css`,

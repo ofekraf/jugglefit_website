@@ -63,6 +63,15 @@ def test_created_route_device_specific_buttons(client, route_payload):
     assert 'live-event-button hide-on-phone" data-organizer-open' in html
 
 
+def test_created_route_print_dialog_modes(client, route_payload):
+    html = client.get("/created_route", query_string={"route": route_payload}).get_data(as_text=True)
+    assert 'id="print-dialog"' in html
+    assert "data-print-open" in html
+    for mode in ("both", "route", "qr"):
+        assert f'data-print-mode="{mode}"' in html
+    assert "css/components/print-dialog.css" in html
+
+
 def test_organizer_dialog_resumes_when_final_is_live(client, route_payload, admin_final):
     html = client.get("/created_route", query_string={"route": route_payload}).get_data(as_text=True)
     assert "A final is live for this route" in html

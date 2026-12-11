@@ -4,6 +4,7 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/route-pages.css') }}?v={{ cache_version }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/components/countdown-timer.css') }}?v={{ cache_version }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/components/organizer-dialog.css') }}?v={{ cache_version }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components/print-dialog.css') }}?v={{ cache_version }}">
 {% if feedback_votes is not none %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/components/trick-feedback.css') }}?v={{ cache_version }}">
 {% endif %}
@@ -54,10 +55,23 @@
         <a id="run-route-link" href="#" class="primary-button touch-only">Run Route</a>
         <button type="button" class="primary-button live-event-button hide-on-phone" data-organizer-open>Organizer: Live event</button>
         <a id="edit-route-link" href="#" class="primary-button">Edit</a>
-        <button class="primary-button print-button" onclick="printRoute()">Print with QR</button>
-        <button class="primary-button print-button" onclick="printRouteWithoutQR()">Print without QR</button>
+        <button type="button" class="primary-button print-button" data-print-open>Print</button>
     </div>
 </div>
+
+<dialog id="print-dialog" class="print-dialog no-print">
+    <form method="dialog" class="print-dialog-form">
+        <h2 class="print-dialog-title">Print</h2>
+        <div class="print-dialog-options">
+            <button type="button" class="primary-button" data-print-mode="both">Route + QR</button>
+            <button type="button" class="primary-button" data-print-mode="route">Route only</button>
+            <button type="button" class="primary-button" data-print-mode="qr">QR only (full page)</button>
+        </div>
+        <div class="print-dialog-actions">
+            <button value="cancel" class="print-dialog-cancel">Cancel</button>
+        </div>
+    </form>
+</dialog>
 
 {% include "macros/organizer_dialog.html" %}
 
@@ -436,80 +450,96 @@
     timerHeader.addEventListener("mouseup", dragEnd, false);
     timerHeader.addEventListener("mousemove", drag, false);
 
-    // Print Route functionality
-    async function printRoute() {
-        // Remove any existing QR code containers and their contents
-        const existingQRCodes = document.querySelectorAll('.qr-code');
-        existingQRCodes.forEach(qr => {
-            qr.innerHTML = '';
-            qr.remove();
+    // Print dialog: Route + QR / Route only / QR only (full page)
+    const printDialog = document.getElementById('print-dialog');
+    document.querySelector('[data-print-open]').addEventListener('click', () => printDialog.showModal());
+    printDialog.querySelectorAll('[data-print-mode]').forEach(button => {
+        button.addEventListener('click', () => {
+            printDialog.close();
+            printRoute(button.dataset.printMode);
         });
+    });
 
-        // Create a temporary container for the QR code
-        let qrContainer = document.createElement('div');
-        qrContainer.className = 'qr-code print-only';
-        
-        // Append to the route sections container
-        const routeSections = document.querySelector('.route-sections');
-        if (routeSections) {
-            routeSections.appendChild(qrContainer);
-        } else {
-            // Fallback to route-page if route-sections not found
-            const routePage = document.querySelector('.route-page');
-            if (routePage) {
-                routePage.appendChild(qrContainer);
-            } else {
-                document.body.appendChild(qrContainer);
-            }
-        }
+    function removePrintArtifacts() {
+        document.querySelectorAll('.qr-code, .qr-page').forEach(el => el.remove());
+        document.body.classList.remove('print-qr-page');
+    }
 
-        // Get the current long URL
+    // Short URL for the QR; falls back to the long URL if the shortener fails
+    async function getQrUrl() {
         const longUrl = window.location.href;
-
         try {
-            // Request a short URL from the API
             const response = await fetch('/api/shorten_url', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ long_url: longUrl })
             });
             const data = await response.json();
-            const shortUrl = data.short_url;
-
-            // Generate QR code for the short URL
-            new QRCode(qrContainer, {
-                text: shortUrl,
-                width: 280,
-                height: 280,
-                colorDark: "#000000",
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.H
-            });
-            if (!data.short_url) {
-                showToast('Heavy QR generated due to server error');
+            if (data.short_url) {
+                return { url: data.short_url, isShort: true };
             }
         } catch (error) {
-            // Fallback: generate QR for the long URL if API fails
-            new QRCode(qrContainer, {
-                text: longUrl,
-                width: 280,
-                height: 280,
-                colorDark: "#000000",
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.H
-            });
-            showToast('Heavy QR generated due to server error');
+            // fall through to the long URL
+        }
+        showToast('Heavy QR generated due to server error');
+        return { url: longUrl, isShort: false };
+    }
+
+    function renderQr(container, text, size) {
+        new QRCode(container, {
+            text: text,
+            width: size,
+            height: size,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+    }
+
+    // mode: 'both' (route + small QR), 'route' (no QR), 'qr' (QR alone on a full page)
+    async function printRoute(mode) {
+        removePrintArtifacts();
+        let delayMs = 100;
+
+        if (mode === 'both') {
+            const qrContainer = document.createElement('div');
+            qrContainer.className = 'qr-code print-only';
+            const parent = document.querySelector('.route-sections')
+                || document.querySelector('.route-page')
+                || document.body;
+            parent.appendChild(qrContainer);
+            const qr = await getQrUrl();
+            renderQr(qrContainer, qr.url, 280);
+            delayMs = 1000; // wait for the QR image before printing
+        } else if (mode === 'qr') {
+            const page = document.createElement('div');
+            page.className = 'qr-page print-only';
+            const title = document.createElement('h1');
+            title.className = 'qr-page-title';
+            title.textContent = (window.currentRoute && window.currentRoute.name) || 'JuggleFit Route';
+            const qrContainer = document.createElement('div');
+            qrContainer.className = 'qr-page-code';
+            const caption = document.createElement('p');
+            caption.className = 'qr-page-url';
+            page.append(title, qrContainer, caption);
+            document.body.appendChild(page);
+            document.body.classList.add('print-qr-page');
+
+            const qr = await getQrUrl();
+            // Render large so the QR stays sharp when scaled to the page
+            renderQr(qrContainer, qr.url, 1024);
+            if (qr.isShort) {
+                caption.textContent = qr.url;
+            }
+            delayMs = 1000;
         }
 
-        // Add event listener for afterprint
         const cleanup = () => {
-            qrContainer.innerHTML = '';
-            qrContainer.remove();
+            removePrintArtifacts();
             window.removeEventListener('afterprint', cleanup);
         };
         window.addEventListener('afterprint', cleanup);
 
-        // Wait for QR code to be generated before printing
         setTimeout(() => {
             try {
                 window.print();
@@ -517,27 +547,7 @@
                 console.error("Printing failed:", e);
                 showToast("Printing failed. Please try again.");
             }
-        }, 1000);
-    }
-
-    function printRouteWithoutQR() {
-        // Remove any existing QR code
-        const existingQRCodes = document.querySelectorAll('.qr-code');
-        existingQRCodes.forEach(qr => {
-            qr.innerHTML = '';
-            qr.remove();
-        });
-
-        // Add event listener for afterprint
-        const cleanup = () => {
-            window.removeEventListener('afterprint', cleanup);
-        };
-        window.addEventListener('afterprint', cleanup);
-
-        // Wait a moment for cleanup, then print
-        setTimeout(() => {
-            window.print();
-        }, 100);
+        }, delayMs);
     }
 </script>
 {% endblock %}
