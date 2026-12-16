@@ -297,6 +297,18 @@ class DBManager:
             cur.execute(query, params)
             return [dict(r) for r in cur.fetchall()]
 
+    def delete_trick_feedback(self, *, prop: str, props_count: int,
+                              trick_name: Optional[str], siteswap_x: Optional[str]) -> int:
+        """Delete all votes for one trick (one row of the summary), e.g. after
+        the trick was changed. Returns the number of votes deleted."""
+        with self.cursor(commit=True) as cur:
+            cur.execute(
+                "DELETE FROM trick_feedback WHERE prop = ? AND props_count = ? "
+                "AND trick_name IS ? AND siteswap_x IS ?",
+                (prop, props_count, trick_name, siteswap_x),
+            )
+            return cur.rowcount
+
     # ------------------------------------------------------------------
     # feature requests / bug reports
     # ------------------------------------------------------------------

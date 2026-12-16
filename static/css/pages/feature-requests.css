@@ -379,6 +379,15 @@ a.fr-tab {
     text-align: right;
 }
 
+.fr-reset-form {
+    margin: 0;
+}
+
+.fr-tricks .fr-reset-btn {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.85rem;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 600px) {
     .fr-page {

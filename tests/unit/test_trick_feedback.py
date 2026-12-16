@@ -133,6 +133,51 @@ def test_admin_trick_feedback_empty(admin_password):
     assert "No trick feedback yet." in admin.get("/feature_requests/admin?view=tricks").get_data(as_text=True)
 
 
+def test_admin_reset_trick_feedback(client, admin_password):
+    import app as appmod
+    route = _route_param(_generate(client))
+    _vote(client, route, 0, "dislike")
+    _vote(client, route, 1, "too_hard")
+    summary = db_manager.get_trick_feedback_summary()
+    target, other = summary[0], summary[1]
+    form = {"prop": target["prop"], "props_count": target["props_count"]}
+    if target["trick_name"] is not None:
+        form["trick_name"] = target["trick_name"]
+    if target["siteswap_x"] is not None:
+        form["siteswap_x"] = target["siteswap_x"]
+    url = "/feature_requests/admin/trick_feedback/reset"
+
+    # Not logged in: refused, nothing deleted.
+    assert client.post(url, data={**form, "_csrf_token": get_csrf(client)}).status_code == 403
+    assert len(db_manager.get_trick_feedback_summary()) == 2
+
+    admin = appmod.app.test_client()
+    _admin_login(admin, admin_password)
+    assert 'action="/feature_requests/admin/trick_feedback/reset"' in \
+        admin.get("/feature_requests/admin?view=tricks").get_data(as_text=True)
+
+    res = admin.post(url + "?prop=balls", data={**form, "_csrf_token": get_csrf(admin)})
+    assert res.status_code == 302 and "view=tricks" in res.location and "prop=balls" in res.location
+    left = db_manager.get_trick_feedback_summary()
+    assert len(left) == 1
+    assert (left[0]["trick_name"], left[0]["siteswap_x"]) == (other["trick_name"], other["siteswap_x"])
+
+    # New votes on the reset trick count from zero.
+    _vote(client, route, 0, "too_easy")
+    again = [r for r in db_manager.get_trick_feedback_summary()
+             if (r["trick_name"], r["siteswap_x"]) == (target["trick_name"], target["siteswap_x"])]
+    assert again[0]["total"] == 1 and again[0]["dislike"] == 0
+
+
+@pytest.mark.parametrize("form", [{"prop": "nope", "props_count": "3"}, {"prop": "balls", "props_count": "x"}])
+def test_admin_reset_trick_feedback_validation(admin_password, form):
+    import app as appmod
+    admin = appmod.app.test_client()
+    _admin_login(admin, admin_password)
+    res = admin.post("/feature_requests/admin/trick_feedback/reset", data={**form, "_csrf_token": get_csrf(admin)})
+    assert res.status_code == 400
+
+
 def test_feedback_does_not_change_tricks(client):
     from hardcoded_database.tricks import ALL_PROPS_TRICKS
     before = [(t.name, t.difficulty) for t in ALL_PROPS_TRICKS[Prop.Balls]]

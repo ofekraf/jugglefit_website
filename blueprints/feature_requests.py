@@ -8,9 +8,10 @@ admin off, 404). Approved requests are listed publicly by category; feature
 and live-event ideas can be upvoted or disliked (one vote per browser,
 sorted by upvotes minus dislikes), bugs show only their status.
 
-The admin page also has a read-only "Trick feedback" tab
+The admin page also has a "Trick feedback" tab
 (``/feature_requests/admin?view=tricks``) with the Dislike / Too hard /
-Too easy votes from generated routes.
+Too easy votes from generated routes. Votes are never applied
+automatically; the admin can reset a trick's votes after changing it.
 
 Private data - ``contact`` (email or phone), ``page`` and ``user_agent`` (bugs only) and
 ``submitter_id`` - is stored for the admin and never sent to the public
@@ -244,8 +245,8 @@ def admin():
 
 
 def _admin_trick_feedback():
-    """Read-only table of Dislike / Too hard / Too easy votes per trick
-    (same data as scripts/trick_feedback_report.py)."""
+    """Table of Dislike / Too hard / Too easy votes per trick
+    (same data as scripts/trick_feedback_report.py), with a reset per trick."""
     props = [p.value for p in Prop]
     prop = request.args.get("prop") if request.args.get("prop") in props else None
     try:
@@ -260,6 +261,32 @@ def _admin_trick_feedback():
         tricks=rows, props=props, filter_prop=prop,
         total_votes=sum(r["total"] for r in rows),
     )
+
+
+@feature_requests_bp.route("/feature_requests/admin/trick_feedback/reset", methods=["POST"])
+def admin_reset_trick_feedback():
+    """Delete all votes for one trick, e.g. after its difficulty or name changed.
+    trick_name / siteswap_x are left out of the form when they are NULL."""
+    if not _admin_password():
+        abort(404)
+    if not _is_admin():
+        abort(403)
+    prop = request.form.get("prop")
+    if prop not in [p.value for p in Prop]:
+        abort(400)
+    try:
+        props_count = int(request.form.get("props_count", ""))
+    except ValueError:
+        abort(400)
+    trick_name = request.form.get("trick_name")
+    siteswap_x = request.form.get("siteswap_x")
+    deleted = db_manager.delete_trick_feedback(prop=prop, props_count=props_count,
+                                               trick_name=trick_name, siteswap_x=siteswap_x)
+    label = trick_name or siteswap_x or "?"
+    flash(f"Reset feedback for {label} ({deleted} vote{'' if deleted == 1 else 's'} deleted)", "success")
+    filter_prop = request.args.get("prop")
+    return redirect(url_for("feature_requests.admin", view="tricks",
+                            prop=filter_prop if filter_prop in [p.value for p in Prop] else None))
 
 
 @feature_requests_bp.route("/feature_requests/admin/<int:request_id>", methods=["POST"])
