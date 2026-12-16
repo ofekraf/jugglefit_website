@@ -43,19 +43,27 @@
 /* Scale digits and modifiers with the output size (component default is a fixed 1rem) */
 .siteswap-x-formatter-output .siteswap-x-digit-container {
     font-size: inherit;
-    margin: 0.5em 0.1em;
+    margin: 0.8em 0.1em;
 }
 
 .siteswap-x-formatter-output .siteswap-x-digit {
     font-size: inherit;
 }
 
+/* Sit just outside the digit's box so modifiers never overlap the digit */
+.siteswap-x-formatter-output .siteswap-x-throw-mod,
+.siteswap-x-formatter-output .siteswap-x-catch-mod {
+    line-height: 1;
+}
+
 .siteswap-x-formatter-output .siteswap-x-throw-mod {
-    top: -0.8em;
+    top: auto;
+    bottom: 100%;
 }
 
 .siteswap-x-formatter-output .siteswap-x-catch-mod {
-    bottom: -0.8em;
+    bottom: auto;
+    top: 100%;
 }
 
 .siteswap-x-formatter-example {
