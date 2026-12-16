@@ -92,28 +92,6 @@
     margin-left: 10px;
 }
 
-/* Formatter Page Specific Styles */
-#formatted-output .siteswap-x-digit-container,
-#static-example-output .siteswap-x-digit-container {
-    font-size: inherit !important;
-    margin: 0.5em 0.1em !important;
-}
-
-#formatted-output .siteswap-x-digit,
-#static-example-output .siteswap-x-digit {
-    font-size: inherit !important;
-}
-
-#formatted-output .siteswap-x-throw-mod,
-#static-example-output .siteswap-x-throw-mod {
-    top: -0.8em !important;
-}
-
-#formatted-output .siteswap-x-catch-mod,
-#static-example-output .siteswap-x-catch-mod {
-    bottom: -0.8em !important;
-}
-
 /* ===== Responsive ===== */
 
 @media (max-width: 700px) {
